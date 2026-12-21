@@ -1,0 +1,489 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="review-project" content="dadonggou"><title>大东沟的噩梦 · 剧本审阅</title>
+<style>
+:root{--ink:#10212b;--soft:#536471;--line:#d7dfe4;--bg:#f2f5f7;--main:#007566;--active:#dff4ef;--red:#a2362b;--serif:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;--tools:64px}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#bec9ce transparent}
+body{margin:0;background:white;color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;display:grid;grid-template-rows:76px minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+button,input,textarea{color:inherit;font:inherit}
+button{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;padding:7px 10px;border-radius:5px;white-space:nowrap}
+button:hover{background:#e6efef;color:var(--main)}
+button:disabled{opacity:.36;cursor:default;background:transparent;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--main);outline-offset:1px}
+svg{width:21px;height:21px;flex-shrink:0;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,.bar,.railHead,.actions,.group,.title,.slot,.search,.switch,.foot{display:flex;align-items:center}
+header{padding:0 24px;gap:10px;border-bottom:1px solid var(--line);position:relative;z-index:6}
+.title{font:800 28px var(--serif);gap:16px;white-space:nowrap;letter-spacing:1px}
+.title svg{width:36px;height:36px;color:var(--main)}
+.title span{border-left:1px solid #a3adb3;padding-left:20px;margin-left:6px;font:500 21px "Microsoft YaHei",sans-serif;color:var(--soft)}
+#status{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:14px;color:var(--soft)}
+#status svg{color:var(--main)}
+.group{border-inline:1px solid var(--line);padding-inline:12px;margin-inline:8px;height:28px}
+.primary,.primary:hover{background:var(--main);color:white;padding:9px 16px}
+.primary:hover{background:#005e52}
+.pop{position:relative}
+#options{position:absolute;right:0;top:calc(100% + 9px);padding:6px;border:1px solid var(--line);box-shadow:0 8px 24px #10212b16;background:white;min-width:222px;border-radius:7px}
+#options button{width:100%;justify-content:space-between;padding:11px 12px}
+#options small{color:var(--soft)}
+main{display:grid;grid-template-columns:clamp(231px,19.5vw,330px) minmax(0,1fr) clamp(297px,27vw,462px);min-height:0}
+nav,aside{background:var(--bg);display:flex;flex-direction:column;min-height:0}
+nav{border-right:1px solid var(--line)}
+.railHead{height:var(--tools);flex-shrink:0;justify-content:space-between;padding:0 22px}
+nav .railHead,.bar{border-bottom:1px solid var(--line)}
+h2,.subhead{margin:0;font:800 21px var(--serif)}
+#chapters,#script,aside{overflow:auto;overscroll-behavior:contain}
+#chapters{padding:8px 9px 24px}
+#chapters button{width:100%;display:grid;grid-template-columns:28px 1fr auto;text-align:left;align-items:center;gap:7px;padding:0 11px;height:clamp(40px,4.18vh,52px);border-radius:0;border-bottom:1px solid #d7dfe4;font:600 clamp(15px,1.13vw,19px) var(--serif)}
+#chapters button.current{color:#073932;background:#d3eee9;border-radius:5px;border-color:transparent}
+#chapters span{overflow:hidden;text-overflow:ellipsis}
+#chapters b,#chapters time,.jump,#total{font:400 15px Arial,sans-serif;font-variant-numeric:tabular-nums}
+#chapters time{color:var(--soft)}
+#chapters .mark b{font-weight:700;color:var(--main);border-left:3px solid var(--main);padding-left:4px}
+article{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{height:var(--tools);padding:0 22px;gap:12px;flex-shrink:0}
+.tab{height:100%;border-radius:0;border-bottom:3px solid transparent;font-weight:500;padding:4px 7px 0;color:var(--soft);font-size:16px}
+.tab.on{border-color:var(--main);color:var(--main);font-weight:700}
+.search{margin-left:auto;gap:6px;padding:4px 9px;border:1px solid #b8c6ce;border-radius:5px;color:var(--soft);height:36px;width:min(34%,265px);min-width:0}
+.search input{width:100%;min-width:0;background:none;border:0;outline:0}
+.search:focus-within{border-color:var(--main)}
+#script{padding:0 clamp(14px,1.55vw,32px) 28vh;overflow-anchor:none}
+.row{border-bottom:1px solid var(--line);scroll-margin:14px 0;position:relative}
+.slot{min-height:60px;padding:7px 6px;gap:14px}
+.jump{padding:7px 11px 7px 5px;min-width:65px;color:#42505d;border-right:1px solid #cad6d9;border-radius:0;line-height:1.2}
+.copy{padding:5px 2px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;display:block;min-width:0;flex:1;font:400 clamp(17px,1.32vw,23px)/1.68 var(--serif)}
+.copy:hover{background:transparent;color:var(--main)}
+.actions{margin-left:auto;gap:4px;color:var(--soft)}
+.actions button{padding:9px}
+.actions svg{width:19px;height:19px}
+.actions .del:hover,.actions .restore{color:var(--red);background:#faeae9}
+.actions .set{color:var(--main);background:#d5eae8}
+.chap{margin-top:23px}
+.chap:not(:first-child){margin-top:34px}
+.chap .slot{min-height:65px}
+.chap .copy{font-weight:800;font-size:clamp(23px,1.85vw,31px);line-height:1.4}
+.chap .jump{font:700 27px Arial;color:var(--main);padding-right:14px;border:none;min-width:38px}
+.shot .slot{min-height:46px;padding-block:3px}
+.shot .copy{font:600 14px/1.55 "Microsoft YaHei",sans-serif;color:#415967}
+.shot .jump{font:500 13px "Microsoft YaHei";color:var(--main)}
+.shot .actions svg{width:16px;height:16px}
+.shot{background:#f6f8f9}
+.shot .tag{font-weight:400;color:var(--soft);margin-right:11px}
+.line.active{background:var(--active);border-radius:4px}
+.line:hover:not(.active){background:#f8fafb}
+.row.modified .copy{color:#006b5f;font-weight:700}
+.cut .copy,.cut .tag,#chapters .cut span{text-decoration:line-through;text-decoration-thickness:1.5px;color:#9c453c}
+.cut{background:#fff6f5!important}
+.inherited .copy{opacity:.75}
+.extra{margin:0 15px 9px clamp(66px,6vw,96px);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
+.extra.note{color:#78521d;border-left:2px solid #d2af72;padding-left:9px}
+.extra.danger{color:var(--red)}
+aside{border-left:1px solid var(--line);padding:0 20px 20px}
+aside .railHead{padding:0}
+.switch{font-size:14px;color:var(--soft);gap:9px;cursor:pointer}
+.switch input{appearance:none;background:#99a9b0;width:36px;height:20px;border-radius:12px;position:relative;margin:0;cursor:pointer}
+.switch input:checked{background:var(--main)}
+.switch input:after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:white;transition:transform .14s}
+.switch input:checked:after{transform:translateX(16px)}
+video{display:block;background:#051d25;width:min(100%,max(212px,calc((100dvh - 355px)*.5625)));aspect-ratio:9/16;flex:none;margin:0 auto;border-radius:4px;object-fit:contain}
+.subhead{border-top:1px solid #cdd7dd;padding:16px 0 12px;margin-top:19px}
+textarea{background:white;border:1px solid #b9c7ce;padding:11px 12px;resize:vertical;border-radius:5px;line-height:1.6;width:100%}
+#global{min-height:98px;flex:1}
+#fallback{font-size:14px;margin-top:8px;color:var(--soft);text-align:center}
+#fallback button{color:var(--main);font-weight:600}
+#empty{color:var(--soft);text-align:center;margin-top:80px}
+dialog{color:var(--ink);width:min(570px,94vw);border:none;box-shadow:0 14px 50px #0d202535;border-radius:9px;padding:24px}
+dialog::backdrop,#shade{background:#101f2a55}
+dialog .railHead{padding:0;height:auto}
+#context{margin:16px 0 8px;color:var(--soft);font-size:14px;max-height:18vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog label{display:block;margin:14px 0 5px;font-size:14px;font-weight:600}
+dialog textarea{font-size:16px;display:block}
+.foot{margin-top:20px;gap:10px}
+#original{margin-right:auto;color:var(--main)}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);color:white;background:#152f36;box-shadow:0 4px 20px #07162120;padding:11px 22px;border-radius:5px;z-index:10;font-size:14px;max-width:90vw;width:max-content}
+#shade{display:none;position:fixed;inset:0;z-index:7}
+.mobile,.railClose{display:none}
+[hidden]{display:none!important}
+@media(max-width:1180px){.title{font-size:22px;gap:9px}.title span{font-size:17px}.slot{gap:7px}.actions{gap:0}.actions button{padding:7px}.jump{min-width:55px;padding-right:6px;font-size:14px}.bar{gap:6px;padding:0 12px}.tab{font-size:14px;padding-inline:5px}aside{padding-inline:13px}.railHead h2{font-size:18px}.copy{font-size:17px}.chap .copy{font-size:23px}.search{font-size:14px}.group{margin:0;padding:0 5px}.title svg{width:29px}}
+@media(max-width:1040px){
+main{grid-template-columns:minmax(0,1fr) clamp(266px,33vw,350px)}nav{display:none}
+#openNav,nav .railClose{display:inline-flex}nav.show,aside.show{display:flex;position:fixed;inset:0 auto 0 0;z-index:8;width:min(325px,90vw)}
+body.drawer #shade{display:block}header{padding:0 14px;gap:5px}.title span{display:none}#total{margin-left:auto;margin-right:10px}
+}
+@media(max-width:760px){
+body{grid-template-rows:58px minmax(0,1fr);--tools:53px}
+main{display:block}article{height:100%}aside{display:none}aside.show{inset:0 0 0 auto;width:min(94vw,395px)}
+#openFilm,aside .railClose{display:inline-flex}#status{font-size:0;gap:0}#status.fail{font-size:11px;line-height:1.2;max-width:56px}
+.title{font-size:19px}.title svg{display:none}#import span,.primary svg{display:none}
+header{padding:0 9px;gap:3px}header button{padding:7px}.group{border:0;padding:0}.primary{padding:7px 10px;font-size:14px}
+#script{padding-inline:10px}.bar{padding:0 8px;gap:5px}.bar button{padding-inline:5px;gap:4px}.search{padding:3px 5px;gap:2px;width:min(30vw,210px);font-size:14px}.search svg{width:17px}
+.chap,.chap:not(:first-child){margin-top:14px}.chap .copy{font-size:21px}.chap .slot{min-height:50px}.chap .jump{font-size:20px;min-width:30px;padding:5px}
+.slot{padding:6px 2px;gap:5px}.line .slot,.shot .slot{display:grid;grid-template-columns:auto 1fr auto;gap:6px;min-height:58px}
+.jump{min-width:46px;font-size:13px;padding:5px 4px 5px 0}.actions button{width:33px;height:39px;padding:6px}.actions svg{width:18px;height:18px}
+.shot .jump{font-size:12px}.shot .copy{font-size:13px}.shot .slot{min-height:44px}
+.copy{font-size:17px;line-height:1.55}.extra{margin-left:55px;font-size:13px}.shot .tag{display:none}.shot.modified .tag{display:block;margin:0 0 3px}.line .copy{text-wrap:pretty}dialog{padding:16px}
+}
+@media(max-width:420px){.title{font-size:16px;letter-spacing:0}header svg{width:17px}.primary{font-size:13px;padding:7px}.tab{font-size:13px}.search svg{display:none}.search{font-size:13px}.bar{gap:1px}.actions button{width:31px}.slot,.line .slot,.shot .slot{gap:4px}}
+@media(max-width:359px){.title{font-size:14px}.group button,header button{padding-inline:4px}.search{width:24vw}.bar button{padding-inline:3px}}
+</style><body>
+<header>
+ <div class="title"><i data-i="film"></i>大东沟的噩梦<span>剧本审阅</span></div>
+ <div id="status" role="status"></div>
+ <div class="group"><button id="undo" title="撤销 (Ctrl+Z)" data-i="undo"></button><button id="redo" title="重做 (Ctrl+Shift+Z)" data-i="redo"></button></div>
+ <button id="import" title="导入审阅文件"><i data-i="upload"></i><span>导入</span></button>
+ <div class="pop"><button class="primary" id="export" aria-expanded="false">导出审阅<i data-i="down"></i></button>
+ <div id="options" hidden>
+ <button data-out="json">审阅文件 <small>JSON · 可导回</small></button>
+ <button data-out="report">修改清单 <small>TXT</small></button>
+ <button data-out="text">改后台词 <small>TXT</small></button>
+ <button data-out="shots">改后分镜稿 <small>TXT</small></button>
+ </div></div>
+</header>
+<main>
+<div id="shade"></div>
+<nav><div class="railHead"><h2>章节</h2><span id="total">20</span><button class="railClose" title="关闭目录" data-i="close"></button></div><div id="chapters"></div></nav>
+<article><div class="bar">
+<button class="mobile" id="openNav" title="章节目录" data-i="list"></button>
+<button class="tab on" id="all">全部 <span>225</span></button><button class="tab" id="diff">有改动 <span>0</span></button>
+<div class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜索台词" aria-label="搜索章节、分镜、台词和建议"></div>
+<button class="mobile" id="openFilm" title="原片对照与全片建议" data-i="video"></button>
+</div>
+<div id="script"><div id="empty" hidden></div></div></article>
+<aside><div class="railHead"><h2>原片对照</h2><label class="switch">跟随播放<input type="checkbox" id="follow" checked></label><button class="railClose" title="关闭原片" data-i="close"></button></div>
+<video id="movie" controls preload="metadata" playsinline poster="cover.jpg" aria-label="审改版原片"></video>
+<div id="fallback" hidden>未能打开同目录原片。<button id="pick">选择本地视频</button></div>
+<label class="subhead" for="global">全片建议</label><textarea id="global" placeholder="写下对节奏、画面或解说的建议…" rows="3"></textarea>
+</aside></main>
+<input type="file" hidden id="load" accept=".json,application/json"><input type="file" hidden id="media" accept="video/*">
+<dialog id="editor">
+<div class="railHead"><h2 id="what"></h2><button id="close" title="收起并保存" data-i="close"></button></div><div id="context"></div>
+<div id="fields"><label id="prompt" for="replacement"></label><textarea id="replacement"></textarea>
+<div id="descField"><label id="descLabel" for="desc"></label><textarea id="desc" rows="2"></textarea></div></div>
+<label for="note">建议</label><textarea id="note" rows="3" placeholder="写下修改理由或建议…"></textarea>
+<div class="foot"><button id="original">恢复原文</button><button id="cancel">取消</button><button id="done" class="primary">完成</button></div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+const paths={
+film:'M3 10h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10 2 6l18-4 1 4zM6 5l4 3m3-5 4 3M6 14l4-4m4 4 4-4M3 14h18',
+undo:'M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10H9',
+redo:'M15 5l5 5-5 5m5-5H10a5 5 0 0 0 0 10h5',
+upload:'M3 14v6h18v-6M12 3v13m-5-8 5-5 5 5',
+down:'m5 9 7 7 7-7',close:'M5 5l14 14M19 5 5 19',ok:'m3 12 6 6L21 5',
+search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2 6 6 6',
+list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+video:'M3 5h18v14H3ZM10 9l5 3-5 3Z',
+edit:'m4 16 13-13a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1ZM15 5l4 4',
+comment:'M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z',
+del:'M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3m-5 4v7m4-7v7',
+restore:'M3 5v6h6M3 11a9 9 0 1 1 2 7'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+$$('[data-i]').forEach(el=>{if(el.tagName==='I')el.outerHTML=icon(el.dataset.i);else{el.innerHTML=icon(el.dataset.i);el.setAttribute('aria-label',el.title)}})
+const data=[{"id":"C01","kind":"章","parent":"","text":"片头","desc":"片名与海战背景","start":0,"end":4125},{"id":"C01-S01","kind":"镜","parent":"C01","text":"大东沟的噩梦","desc":"片名","start":0,"end":4125},{"id":"L001","kind":"句","parent":"C01-S01","text":"甲午海战之，大东沟的噩梦。","start":386,"end":3885},{"id":"C02","kind":"章","parent":"","text":"铁甲双舰","desc":"回国时的东亚地位、重炮与装甲","start":4125,"end":32708},{"id":"C02-S01","kind":"镜","parent":"C02","text":"定远、镇远都没沉","desc":"战图","start":4125,"end":8010},{"id":"L002","kind":"句","parent":"C02-S01","text":"定远、镇远都没沉，","start":4238,"end":6209},{"id":"L003","kind":"句","parent":"C02-S01","text":"北洋怎么就输了？","start":6209,"end":8010},{"id":"C02-S02","kind":"镜","parent":"C02","text":"1885 年的东亚一流铁甲舰","desc":"舰照","start":8010,"end":18431},{"id":"L004","kind":"句","parent":"C02-S02","text":"看这两艘铁甲舰。","start":8010,"end":9933},{"id":"L005","kind":"句","parent":"C02-S02","text":"九年前，它们驶回中国时，","start":9933,"end":12157},{"id":"L006","kind":"句","parent":"C02-S02","text":"在东亚，已经是第一流的铁甲舰。","start":12157,"end":15366},{"id":"L007","kind":"句","parent":"C02-S02","text":"每艘四门三百零五毫米主炮。","start":15366,"end":18431},{"id":"C02-S03","kind":"镜","parent":"C02","text":"两舰与日方十二舰的重炮门数","desc":"图表","start":18431,"end":26352},{"id":"L008","kind":"句","parent":"C02-S03","text":"两艘加起来，八门。","start":18431,"end":20570},{"id":"L009","kind":"句","parent":"C02-S03","text":"那天，日本十二艘军舰，","start":20570,"end":22854},{"id":"L010","kind":"句","parent":"C02-S03","text":"口径不小于三百毫米的炮，只有三门。","start":22854,"end":26352},{"id":"C02-S04","kind":"镜","parent":"C02","text":"定远出水铁甲","desc":"实物","start":26352,"end":32708},{"id":"L011","kind":"句","parent":"C02-S04","text":"再看定远出水的这块铁甲。","start":26352,"end":29116},{"id":"L012","kind":"句","parent":"C02-S04","text":"光这一块，就重十八点七吨。","start":29116,"end":32588},{"id":"C03","kind":"章","parent":"","text":"遭遇与抉择","desc":"锚地遇敌，舰队面临撤、留、迎三种选择","start":32708,"end":101042},{"id":"C03-S01","kind":"镜","parent":"C03","text":"北洋护航，日舰寻敌","desc":"战图","start":32708,"end":37575},{"id":"L013","kind":"句","parent":"C03-S01","text":"一八九四年九月十七日。","start":32721,"end":35087},{"id":"L014","kind":"句","parent":"C03-S01","text":"北洋护航，日舰寻敌。","start":35087,"end":37575},{"id":"C03-S02","kind":"镜","parent":"C03","text":"西南方的黑烟与逼近的十二舰","desc":"战图","start":37575,"end":50869},{"id":"L015","kind":"句","parent":"C03-S02","text":"大东沟外，西南方突然冒出黑烟。","start":37575,"end":40917},{"id":"L016","kind":"句","parent":"C03-S02","text":"十二艘日舰，迎面压来。","start":40917,"end":43561},{"id":"L017","kind":"句","parent":"C03-S02","text":"北洋十艘军舰，还停在锚地。","start":43561,"end":46638},{"id":"L018","kind":"句","parent":"C03-S02","text":"起锚，列阵，慢一步，就可能被堵在锚地。","start":46638,"end":50869},{"id":"C03-S03","kind":"镜","parent":"C03","text":"军港岸炮的距离","desc":"地图","start":50869,"end":61734},{"id":"L019","kind":"句","parent":"C03-S03","text":"为什么不撤回军港，","start":50869,"end":52431},{"id":"L020","kind":"句","parent":"C03-S03","text":"依靠岸上炮火，胜算不是更大吗？","start":52431,"end":55796},{"id":"L021","kind":"句","parent":"C03-S03","text":"可你站在丁汝昌的位置上，","start":55796,"end":57960},{"id":"L022","kind":"句","parent":"C03-S03","text":"旅顺和威海卫的岸炮，根本打不到这里。","start":57960,"end":61734},{"id":"C03-S04","kind":"镜","parent":"C03","text":"慢船被追的风险","desc":"推演","start":61734,"end":65628},{"id":"L023","kind":"句","parent":"C03-S04","text":"日舰要是追上来，","start":61734,"end":63128},{"id":"L024","kind":"句","parent":"C03-S04","text":"跑得慢的船，谁来掩护？","start":63128,"end":65628},{"id":"C03-S05","kind":"镜","parent":"C03","text":"朝廷催战","desc":"人物","start":65628,"end":71782},{"id":"L025","kind":"句","parent":"C03-S05","text":"还有一道难关，在朝廷。","start":65628,"end":68176},{"id":"L026","kind":"句","parent":"C03-S05","text":"朝廷催着出海找日舰，急着要战果。","start":68176,"end":71782},{"id":"C03-S06","kind":"镜","parent":"C03","text":"革职后戴罪效力","desc":"上谕","start":71782,"end":76878},{"id":"L027","kind":"句","parent":"C03-S06","text":"八月二十六日，","start":71782,"end":73032},{"id":"L028","kind":"句","parent":"C03-S06","text":"光绪下令把丁汝昌革职，","start":73032,"end":75075},{"id":"L029","kind":"句","parent":"C03-S06","text":"让他戴罪立功。","start":75075,"end":76878},{"id":"C03-S07","kind":"镜","parent":"C03","text":"河口与运兵船","desc":"方位示意","start":76878,"end":84883},{"id":"L030","kind":"句","parent":"C03-S07","text":"可这次出海，丁汝昌接到的任务，是护航。","start":76878,"end":80808},{"id":"L031","kind":"句","parent":"C03-S07","text":"运兵船进了河口，","start":80808,"end":82431},{"id":"L032","kind":"句","parent":"C03-S07","text":"十艘军舰，守在口外。","start":82431,"end":84883},{"id":"C03-S08","kind":"镜","parent":"C03","text":"撤走以后，谁守河口","desc":"推演","start":84883,"end":91542},{"id":"L033","kind":"句","parent":"C03-S08","text":"现在，日舰从海上逼近。","start":84883,"end":87527},{"id":"L034","kind":"句","parent":"C03-S08","text":"一旦撤走，谁来挡住通往河口的这条路？","start":87527,"end":91542},{"id":"C03-S09","kind":"镜","parent":"C03","text":"停泊避炮难，起锚迎敌","desc":"推演","start":91542,"end":97587},{"id":"L035","kind":"句","parent":"C03-S09","text":"要是还停在锚地，连躲炮都难。","start":91542,"end":94739},{"id":"L036","kind":"句","parent":"C03-S09","text":"丁汝昌下令，起锚，迎敌！","start":94739,"end":97587},{"id":"C03-S10","kind":"镜","parent":"C03","text":"用哪一面对敌","desc":"转场","start":97587,"end":101042},{"id":"L037","kind":"句","parent":"C03-S10","text":"可迎上去，拿哪一面对着敌人？","start":97587,"end":100922},{"id":"C04","kind":"章","parent":"","text":"双方列阵","desc":"先看炮能转到哪里，再看友舰会不会遮挡","start":101042,"end":155333},{"id":"C04-S01","kind":"镜","parent":"C04","text":"定远的两座主炮台与射界","desc":"俯视图","start":101042,"end":117110},{"id":"L038","kind":"句","parent":"C04-S01","text":"北洋横着排，日舰却一艘跟一艘，为什么？","start":101055,"end":105235},{"id":"L039","kind":"句","parent":"C04-S01","text":"看定远的两座主炮台。","start":105235,"end":107687},{"id":"L040","kind":"句","parent":"C04-S01","text":"它们一左一右，前后错开。","start":107687,"end":110488},{"id":"L041","kind":"句","parent":"C04-S01","text":"炮口能转，当然也能朝侧面打。","start":110488,"end":113625},{"id":"L042","kind":"句","parent":"C04-S01","text":"可炮口转得过去，炮弹就打得出去吗？","start":113625,"end":117110},{"id":"C04-S02","kind":"镜","parent":"C04","text":"纵向重叠与横向展开","desc":"示意","start":117110,"end":125945},{"id":"L043","kind":"句","parent":"C04-S02","text":"假如排成一路，前面就挡着自己的船。","start":117110,"end":120560},{"id":"L044","kind":"句","parent":"C04-S02","text":"北洋把军舰横着展开，","start":120560,"end":122435},{"id":"L045","kind":"句","parent":"C04-S02","text":"各舰朝前开炮，就不容易被友舰挡住。","start":122435,"end":125945},{"id":"C04-S03","kind":"镜","parent":"C04","text":"吉野带队转向，舷炮轮番开火","desc":"示意","start":125945,"end":136714},{"id":"L046","kind":"句","parent":"C04-S03","text":"再看日本的快舰。","start":125945,"end":127976},{"id":"L047","kind":"句","parent":"C04-S03","text":"吉野领头，后面的船跟着转。","start":127976,"end":130909},{"id":"L048","kind":"句","parent":"C04-S03","text":"从北洋侧面驶过，","start":130909,"end":132603},{"id":"L049","kind":"句","parent":"C04-S03","text":"每艘船都能用一侧的炮，","start":132603,"end":134719},{"id":"L050","kind":"句","parent":"C04-S03","text":"轮番打同一个目标。","start":134719,"end":136714},{"id":"C04-S04","kind":"镜","parent":"C04","text":"从两列展开，哪两艘路程最远","desc":"战图","start":136714,"end":141413},{"id":"L051","kind":"句","parent":"C04-S04","text":"可北洋要把十艘船摆成一排，","start":136714,"end":139370},{"id":"L052","kind":"句","parent":"C04-S04","text":"哪两艘得跑得最远？","start":139370,"end":141413},{"id":"C04-S05","kind":"镜","parent":"C04","text":"中军就近入阵，两翼外绕","desc":"战图","start":141413,"end":147868},{"id":"L053","kind":"句","parent":"C04-S05","text":"定远、镇远就在中间，离阵位最近。","start":141413,"end":145260},{"id":"L054","kind":"句","parent":"C04-S05","text":"再看两翼，得先向外绕。","start":145260,"end":147868},{"id":"C04-S06","kind":"镜","parent":"C04","text":"右翼两艘老舰落后","desc":"战图","start":147868,"end":155333},{"id":"L055","kind":"句","parent":"C04-S06","text":"偏偏在右翼的超勇、扬威，又是两艘慢船。","start":147868,"end":152050},{"id":"L056","kind":"句","parent":"C04-S06","text":"第一炮打响，它们还落在后头。","start":152050,"end":155213},{"id":"C05","kind":"章","parent":"","text":"旗舰受损","desc":"指挥接替与信号中断","start":155333,"end":165250},{"id":"C05-S01","kind":"镜","parent":"C05","text":"丁汝昌负伤","desc":"人物","start":155333,"end":158077},{"id":"L057","kind":"句","parent":"C05-S01","text":"开战不久，丁汝昌负伤。","start":155349,"end":158077},{"id":"C05-S02","kind":"镜","parent":"C05","text":"定远传令受阻","desc":"战图","start":158077,"end":165250},{"id":"L058","kind":"句","parent":"C05-S02","text":"刘步蟾接手指挥。","start":158077,"end":160021},{"id":"L059","kind":"句","parent":"C05-S02","text":"可定远的信号设备受损，","start":160021,"end":162294},{"id":"L060","kind":"句","parent":"C05-S02","text":"命令，很难传到远处。","start":162294,"end":165130},{"id":"C06","kind":"章","parent":"","text":"吉野绕击","desc":"快舰利用航速和射速压迫右翼","start":165250,"end":179250},{"id":"C06-S01","kind":"镜","parent":"C06","text":"北洋与第一游击队的航速","desc":"对比","start":165250,"end":172905},{"id":"L061","kind":"句","parent":"C06-S01","text":"再看吉野。","start":165265,"end":166907},{"id":"L062","kind":"句","parent":"C06-S01","text":"北洋航速约七到八节。","start":166907,"end":169357},{"id":"L063","kind":"句","parent":"C06-S01","text":"它率领的四艘快舰，约十四节。","start":169357,"end":172905},{"id":"C06-S02","kind":"镜","parent":"C06","text":"吉野绕击右翼","desc":"战图","start":172905,"end":179250},{"id":"L064","kind":"句","parent":"C06-S02","text":"船快，炮也快。","start":172905,"end":175178},{"id":"L065","kind":"句","parent":"C06-S02","text":"绕到北洋右翼，速射炮接连开火。","start":175178,"end":179130},{"id":"C07","kind":"章","parent":"","text":"右翼失守","desc":"比较两军救援情况","start":179250,"end":195292},{"id":"C07-S01","kind":"镜","parent":"C07","text":"超勇、扬威起火","desc":"战图","start":179250,"end":182322},{"id":"L066","kind":"句","parent":"C07-S01","text":"超勇、扬威，先后起火。","start":179265,"end":182322},{"id":"C07-S02","kind":"镜","parent":"C07","text":"比叡、赤城遇险","desc":"战图","start":182322,"end":185933},{"id":"L067","kind":"句","parent":"C07-S02","text":"日舰比叡和赤城，也陷入了险境。","start":182322,"end":185933},{"id":"C07-S03","kind":"镜","parent":"C07","text":"吉野折返救援","desc":"战图","start":185933,"end":191918},{"id":"L068","kind":"句","parent":"C07-S03","text":"吉野却能带队折返，救援友舰。","start":185933,"end":189304},{"id":"L069","kind":"句","parent":"C07-S03","text":"两艘日舰都逃过一劫。","start":189304,"end":191918},{"id":"C07-S04","kind":"镜","parent":"C07","text":"北洋两舰的结局","desc":"战图","start":191918,"end":195292},{"id":"L070","kind":"句","parent":"C07-S04","text":"而超勇沉没，扬威搁浅。","start":191918,"end":195172},{"id":"C08","kind":"章","parent":"","text":"致远出击","desc":"追问撞沉前队指挥舰的战术意义与史料依据","start":195292,"end":235458},{"id":"C08-S01","kind":"镜","parent":"C08","text":"前队仍成列，北洋渐散","desc":"战图","start":195292,"end":202182},{"id":"L071","kind":"句","parent":"C08-S01","text":"四十多分钟过去，北洋越打越散。","start":195405,"end":198792},{"id":"L072","kind":"句","parent":"C08-S01","text":"日军的四艘快舰，依然在一起。","start":198792,"end":202182},{"id":"C08-S02","kind":"镜","parent":"C08","text":"邓世昌为何要撞沉吉野？","desc":"人物","start":202182,"end":205054},{"id":"L073","kind":"句","parent":"C08-S02","text":"邓世昌为何要撞沉吉野？","start":202182,"end":205054},{"id":"C08-S03","kind":"镜","parent":"C08","text":"姚锡光的记述","desc":"史料","start":205054,"end":211917},{"id":"L074","kind":"句","parent":"C08-S03","text":"照姚锡光的记载，邓世昌看准了一点。","start":205054,"end":208612},{"id":"L075","kind":"句","parent":"C08-S03","text":"日军这四艘快舰，靠谁来指挥？","start":208612,"end":211917},{"id":"C08-S04","kind":"镜","parent":"C08","text":"吉野带队绕击","desc":"战术回看","start":211917,"end":215078},{"id":"L076","kind":"句","parent":"C08-S04","text":"绕到北洋右翼，领头的是吉野。","start":211917,"end":215078},{"id":"C08-S05","kind":"镜","parent":"C08","text":"吉野带队回援","desc":"战术回看","start":215078,"end":218275},{"id":"L077","kind":"句","parent":"C08-S05","text":"掉头去救友舰，领头的还是吉野。","start":215078,"end":218275},{"id":"C08-S06","kind":"镜","parent":"C08","text":"前队指挥官坪井航三","desc":"人物","start":218275,"end":222061},{"id":"L078","kind":"句","parent":"C08-S06","text":"前队指挥官坪井航三，就在吉野舰上。","start":218275,"end":222061},{"id":"C08-S07","kind":"镜","parent":"C08","text":"受创的致远","desc":"战图","start":222061,"end":224910},{"id":"L079","kind":"句","parent":"C08-S07","text":"这时，致远已经身负重伤。","start":222061,"end":224910},{"id":"C08-S08","kind":"镜","parent":"C08","text":"能否打乱前队配合","desc":"推演","start":224910,"end":231965},{"id":"L080","kind":"句","parent":"C08-S08","text":"如果能撞沉吉野，","start":224910,"end":226485},{"id":"L081","kind":"句","parent":"C08-S08","text":"就有机会打乱这四艘快舰的配合，","start":226485,"end":229165},{"id":"L082","kind":"句","parent":"C08-S08","text":"让被追着打的友舰，喘一口气。","start":229165,"end":231965},{"id":"C08-S09","kind":"镜","parent":"C08","text":"对照姚锡光的记载与李鸿章的战报","desc":"史料","start":231965,"end":235458},{"id":"L083","kind":"句","parent":"C08-S09","text":"在姚锡光笔下，目标就是吉野。","start":231965,"end":235278},{"id":"C09","kind":"章","parent":"","text":"致远沉没","desc":"对照战报与撞击说","start":235458,"end":245750},{"id":"C09-S01","kind":"镜","parent":"C09","text":"李鸿章的战报","desc":"人物","start":235458,"end":239894},{"id":"L084","kind":"句","parent":"C09-S01","text":"但李鸿章的战报里，","start":235474,"end":237292},{"id":"L085","kind":"句","parent":"C09-S01","text":"并没有提到撞击吉野。","start":237292,"end":239894},{"id":"C09-S02","kind":"镜","parent":"C09","text":"未能相撞，致远翻沉","desc":"战图","start":239894,"end":245750},{"id":"L086","kind":"句","parent":"C09-S02","text":"两舰最终没有相撞。","start":239894,"end":242078},{"id":"L087","kind":"句","parent":"C09-S02","text":"致远沉没，邓世昌殉国。","start":242078,"end":245470},{"id":"C10","kind":"章","parent":"","text":"松岛受创","desc":"日本旗舰受损后前队仍能协同","start":245750,"end":257542},{"id":"C10-S01","kind":"镜","parent":"C10","text":"松岛中弹","desc":"战图","start":245750,"end":249427},{"id":"L088","kind":"句","parent":"C10-S01","text":"北洋的重炮，也打中了日本旗舰松岛。","start":245763,"end":249427},{"id":"C10-S02","kind":"镜","parent":"C10","text":"坪井航三","desc":"人物","start":249427,"end":252107},{"id":"L089","kind":"句","parent":"C10-S02","text":"松岛起火，吉野上的坪井航三，","start":249427,"end":252107},{"id":"C10-S03","kind":"镜","parent":"C10","text":"日方前队仍在行动","desc":"战图","start":252107,"end":257542},{"id":"L090","kind":"句","parent":"C10-S03","text":"仍能指挥前队四舰。","start":252107,"end":254331},{"id":"L091","kind":"句","parent":"C10-S03","text":"这四艘船，接下来盯上了谁？","start":254331,"end":257422},{"id":"C11","kind":"章","parent":"","text":"经远与靖远","desc":"用同音舰名对照两舰的处境","start":257542,"end":272583},{"id":"C11-S01","kind":"镜","parent":"C11","text":"靖远升旗收队","desc":"战图","start":257542,"end":265281},{"id":"L092","kind":"句","parent":"C11-S01","text":"北洋有两艘军舰，读音很像。","start":257555,"end":260582},{"id":"L093","kind":"句","parent":"C11-S01","text":"右边，立字旁的靖远，","start":260582,"end":262613},{"id":"L094","kind":"句","parent":"C11-S01","text":"升起信号旗，召集友舰。","start":262613,"end":265281},{"id":"C11-S02","kind":"镜","parent":"C11","text":"经远遭四舰追击","desc":"战图","start":265281,"end":272583},{"id":"L095","kind":"句","parent":"C11-S02","text":"左边，绞丝旁的经远，","start":265281,"end":267385},{"id":"L096","kind":"句","parent":"C11-S02","text":"却被日军四艘快舰追上，","start":267385,"end":269584},{"id":"L097","kind":"句","parent":"C11-S02","text":"中弹起火，最终翻沉。","start":269584,"end":272463},{"id":"C12","kind":"章","parent":"","text":"北洋为何战败","desc":"舰队更新、火力、指挥和损失原因","start":272583,"end":361208},{"id":"C12-S01","kind":"镜","parent":"C12","text":"再多一船炮弹能翻盘吗","desc":"舰照","start":272583,"end":277150},{"id":"L098","kind":"句","parent":"C12-S01","text":"北洋为什么输？","start":272596,"end":274229},{"id":"L099","kind":"句","parent":"C12-S01","text":"假如再多给镇远一船炮弹呢？","start":274229,"end":277150},{"id":"C12-S02","kind":"镜","parent":"C12","text":"两军六年间的舰艇更新","desc":"名册","start":277150,"end":287402},{"id":"L100","kind":"句","parent":"C12-S02","text":"先看开战时，","start":277150,"end":278448},{"id":"L101","kind":"句","parent":"C12-S02","text":"北洋迎战的十艘军舰，","start":278448,"end":280479},{"id":"L102","kind":"句","parent":"C12-S02","text":"九艘早在六年前就已列入名册。","start":280479,"end":283712},{"id":"L103","kind":"句","parent":"C12-S02","text":"日本这六年，却添了吉野这样的快舰。","start":283712,"end":287402},{"id":"C12-S03","kind":"镜","parent":"C12","text":"日舰避开中军","desc":"战图","start":287402,"end":294554},{"id":"L104","kind":"句","parent":"C12-S03","text":"北洋把两艘铁甲舰放在中间，","start":287402,"end":289986},{"id":"L105","kind":"句","parent":"C12-S03","text":"日舰却能绕开最硬的地方，","start":289986,"end":292258},{"id":"L106","kind":"句","parent":"C12-S03","text":"先打右翼的两艘老舰。","start":292258,"end":294554},{"id":"C12-S04","kind":"镜","parent":"C12","text":"重炮与速射炮","desc":"图表","start":294554,"end":306933},{"id":"L107","kind":"句","parent":"C12-S04","text":"再看火力。","start":294554,"end":295972},{"id":"L108","kind":"句","parent":"C12-S04","text":"北洋有八门重炮，日本只有三门。","start":295972,"end":299289},{"id":"L109","kind":"句","parent":"C12-S04","text":"可换成中口径以上的速射炮，","start":299289,"end":301921},{"id":"L110","kind":"句","parent":"C12-S04","text":"日方有六十七门。","start":301921,"end":303724},{"id":"L111","kind":"句","parent":"C12-S04","text":"北洋仅有的三门，还随援舰晚到。","start":303724,"end":306933},{"id":"C12-S05","kind":"镜","parent":"C12","text":"起火、掉队与互救","desc":"战图","start":306933,"end":313316},{"id":"L112","kind":"句","parent":"C12-S05","text":"一艘船起火，就得分人救火。","start":306933,"end":310010},{"id":"L113","kind":"句","parent":"C12-S05","text":"一艘船掉队，旁边的船就少了掩护。","start":310010,"end":313316},{"id":"C12-S06","kind":"镜","parent":"C12","text":"定远传令受阻","desc":"战图","start":313316,"end":317907},{"id":"L114","kind":"句","parent":"C12-S06","text":"定远传令受阻，","start":313316,"end":314806},{"id":"L115","kind":"句","parent":"C12-S06","text":"很难让各舰一起转向，赶去增援。","start":314806,"end":317907},{"id":"C12-S07","kind":"镜","parent":"C12","text":"镇远部分弹种用尽","desc":"时间线","start":317907,"end":322030},{"id":"L116","kind":"句","parent":"C12-S07","text":"等到镇远部分炮弹用尽，","start":317907,"end":319986},{"id":"L117","kind":"句","parent":"C12-S07","text":"北洋的队形早就散了。","start":319986,"end":322030},{"id":"C12-S08","kind":"镜","parent":"C12","text":"经远为何陷入四打一","desc":"战图","start":322030,"end":331176},{"id":"L118","kind":"句","parent":"C12-S08","text":"炮弹能让镇远多打几轮，","start":322030,"end":324241},{"id":"L119","kind":"句","parent":"C12-S08","text":"却不能让它赶到经远身边。","start":324241,"end":326897},{"id":"L120","kind":"句","parent":"C12-S08","text":"整支舰队的较量，","start":326897,"end":328340},{"id":"L121","kind":"句","parent":"C12-S08","text":"就这样，变成了四艘打一艘。","start":328340,"end":331176},{"id":"C12-S09","kind":"镜","parent":"C12","text":"超勇沉没，扬威搁浅","desc":"示意","start":331176,"end":343039},{"id":"L122","kind":"句","parent":"C12-S09","text":"再看北洋损失的四艘军舰。","start":331176,"end":333893},{"id":"L123","kind":"句","parent":"C12-S09","text":"超勇、扬威，两艘老舰，防护薄弱。","start":333893,"end":337883},{"id":"L124","kind":"句","parent":"C12-S09","text":"接连中弹，火势蔓延。","start":337883,"end":340419},{"id":"L125","kind":"句","parent":"C12-S09","text":"超勇沉没，扬威搁浅。","start":340419,"end":343039},{"id":"C12-S10","kind":"镜","parent":"C12","text":"致远翻沉的争议","desc":"示意","start":343039,"end":351356},{"id":"L126","kind":"句","parent":"C12-S10","text":"致远重伤后，突然翻沉。","start":343039,"end":345744},{"id":"L127","kind":"句","parent":"C12-S10","text":"是进水过多，还是锅炉爆炸？","start":345744,"end":348700},{"id":"L128","kind":"句","parent":"C12-S10","text":"考古专家至今仍有分歧。","start":348700,"end":351356},{"id":"C12-S11","kind":"镜","parent":"C12","text":"经远中弹起火","desc":"示意","start":351356,"end":355768},{"id":"L129","kind":"句","parent":"C12-S11","text":"经远被四艘快舰围攻，","start":351356,"end":353496},{"id":"L130","kind":"句","parent":"C12-S11","text":"中弹起火，翻了过来。","start":353496,"end":355768},{"id":"C12-S12","kind":"镜","parent":"C12","text":"倒扣海底的经远","desc":"考古","start":355768,"end":361208},{"id":"L131","kind":"句","parent":"C12-S12","text":"一百多年后，潜水员发现，","start":355768,"end":358099},{"id":"L132","kind":"句","parent":"C12-S12","text":"它的船底，朝着海面。","start":358099,"end":360748},{"id":"C13","kind":"章","parent":"","text":"威海卫之战","desc":"岸防、陆路和持久战的条件","start":361208,"end":411833},{"id":"C13-S01","kind":"镜","parent":"C13","text":"退回军港的胜算","desc":"回顾","start":361208,"end":367533},{"id":"L133","kind":"句","parent":"C13-S01","text":"还记得开头那个问题吗？","start":361321,"end":363759},{"id":"L134","kind":"句","parent":"C13-S01","text":"退回军港，靠岸炮打，胜算有多大？","start":363759,"end":367533},{"id":"C13-S02","kind":"镜","parent":"C13","text":"舰炮与岸炮共同防御","desc":"推演","start":367533,"end":376103},{"id":"L135","kind":"句","parent":"C13-S02","text":"就在黄海海战前一个月，","start":367533,"end":369733},{"id":"L136","kind":"句","parent":"C13-S02","text":"日舰进攻威海卫。","start":369733,"end":371824},{"id":"L137","kind":"句","parent":"C13-S02","text":"岸上炮台和港内军舰一同开火，","start":371824,"end":374697},{"id":"L138","kind":"句","parent":"C13-S02","text":"日舰退了。","start":374697,"end":376103},{"id":"C13-S03","kind":"镜","parent":"C13","text":"荣成登陆与陆上迂回","desc":"地图","start":376103,"end":384733},{"id":"L139","kind":"句","parent":"C13-S03","text":"可日本人为什么非得从海上硬闯？","start":376103,"end":379288},{"id":"L140","kind":"句","parent":"C13-S03","text":"第二年一月，日军在荣成登陆，","start":379288,"end":381872},{"id":"L141","kind":"句","parent":"C13-S03","text":"从陆地上，绕到了炮台背后。","start":381872,"end":384733},{"id":"C13-S04","kind":"镜","parent":"C13","text":"炮台失守","desc":"推演","start":384733,"end":392041},{"id":"L142","kind":"句","parent":"C13-S04","text":"南岸守军苦战，炮台还是失守了。","start":384733,"end":388170},{"id":"L143","kind":"句","parent":"C13-S04","text":"日军掉转炮口，轰击港内的北洋舰队。","start":388170,"end":392041},{"id":"C13-S05","kind":"镜","parent":"C13","text":"鱼雷艇夜袭","desc":"推演","start":392041,"end":395911},{"id":"L144","kind":"句","parent":"C13-S05","text":"几天后，日军鱼雷艇又趁夜突入军港。","start":392041,"end":395911},{"id":"C13-S06","kind":"镜","parent":"C13","text":"守住后路，威胁运输","desc":"假设","start":395911,"end":404132},{"id":"L145","kind":"句","parent":"C13-S06","text":"假如陆军守住后路，","start":395911,"end":397606},{"id":"L146","kind":"句","parent":"C13-S06","text":"舰队还能出海，威胁日军的运输船，","start":397606,"end":400538},{"id":"L147","kind":"句","parent":"C13-S06","text":"拖得越久，日本补给越难，军费越重。","start":400538,"end":404132},{"id":"C13-S07","kind":"镜","parent":"C13","text":"舰队被困，谁消耗谁","desc":"假设","start":404132,"end":411833},{"id":"L148","kind":"句","parent":"C13-S07","text":"可要是舰队只能困在港里，","start":404132,"end":406356},{"id":"L149","kind":"句","parent":"C13-S07","text":"日本还能从海上不断运兵。","start":406356,"end":408831},{"id":"L150","kind":"句","parent":"C13-S07","text":"那到底是谁，在消耗谁？","start":408831,"end":411713},{"id":"C14","kind":"章","parent":"","text":"两舰的命运","desc":"定远被毁，镇远被俘","start":411833,"end":423292},{"id":"C14-S01","kind":"镜","parent":"C14","text":"两艘铁甲舰","desc":"回顾","start":411833,"end":414837},{"id":"L151","kind":"句","parent":"C14-S01","text":"还记得开头那两艘铁甲舰吗？","start":411847,"end":414837},{"id":"C14-S02","kind":"镜","parent":"C14","text":"定远自毁","desc":"舰史","start":414837,"end":417913},{"id":"L152","kind":"句","parent":"C14-S02","text":"定远中了鱼雷，守军把它炸毁。","start":414837,"end":417913},{"id":"C14-S03","kind":"镜","parent":"C14","text":"镇远被俘","desc":"舰史","start":417913,"end":423292},{"id":"L153","kind":"句","parent":"C14-S03","text":"被日军俘获的，是镇远。","start":417913,"end":420682},{"id":"L154","kind":"句","parent":"C14-S03","text":"它甚至没改名字。","start":420682,"end":422902},{"id":"C15","kind":"章","parent":"","text":"马关条约","desc":"从汉文签署本到辽东的归属","start":423292,"end":458125},{"id":"C15-S01","kind":"镜","parent":"C15","text":"第 33 页 · 签押","desc":"原件","start":423292,"end":427081},{"id":"L155","kind":"句","parent":"C15-S01","text":"一八九五年四月十七日，马关条约签字。","start":423405,"end":427081},{"id":"C15-S02","kind":"镜","parent":"C15","text":"第 3 页 · 共享幸福","desc":"原件","start":427081,"end":431047},{"id":"L156","kind":"句","parent":"C15-S02","text":"看这四个字，共享幸福。","start":427081,"end":429749},{"id":"L157","kind":"句","parent":"C15-S02","text":"秀丽的字体，","start":429749,"end":431047},{"id":"C15-S03","kind":"镜","parent":"C15","text":"第 8 页 · 台湾全岛","desc":"原件","start":431047,"end":435578},{"id":"L158","kind":"句","parent":"C15-S03","text":"写下的却是中国的血泪史。","start":431047,"end":433956},{"id":"L159","kind":"句","parent":"C15-S03","text":"除了台湾、澎湖，","start":433956,"end":435578},{"id":"C15-S04","kind":"镜","parent":"C15","text":"割让辽东半岛","desc":"地图","start":435578,"end":439857},{"id":"L160","kind":"句","parent":"C15-S04","text":"还有一块地方，也要割给日本。","start":435578,"end":438367},{"id":"L161","kind":"句","parent":"C15-S04","text":"辽东半岛。","start":438367,"end":439857},{"id":"C15-S05","kind":"镜","parent":"C15","text":"三国干涉与赎辽费","desc":"地图","start":439857,"end":447189},{"id":"L162","kind":"句","parent":"C15-S05","text":"沙俄联合法国、德国，","start":439857,"end":441924},{"id":"L163","kind":"句","parent":"C15-S05","text":"迫使日本交还辽东。","start":441924,"end":444004},{"id":"L164","kind":"句","parent":"C15-S05","text":"清政府为此又付了三千万两白银。","start":444004,"end":447189},{"id":"C15-S06","kind":"镜","parent":"C15","text":"俄国强租旅顺口、大连湾","desc":"地图","start":447189,"end":458125},{"id":"L165","kind":"句","parent":"C15-S06","text":"俄国图什么？","start":447189,"end":448739},{"id":"L166","kind":"句","parent":"C15-S06","text":"不到三年，","start":448739,"end":449629},{"id":"L167","kind":"句","parent":"C15-S06","text":"它自己强租了旅顺口和大连湾。","start":449629,"end":452742},{"id":"L168","kind":"句","parent":"C15-S06","text":"清政府出钱赎回了辽东，","start":452742,"end":454989},{"id":"L169","kind":"句","parent":"C15-S06","text":"旅顺军港却落到了俄国手里。","start":454989,"end":458005},{"id":"C16","kind":"章","parent":"","text":"清政府的债","desc":"赔款、财政收入和俄法借款","start":458125,"end":504917},{"id":"C16-S01","kind":"镜","parent":"C16","text":"第四款 · 库平银二万万两","desc":"原件","start":458125,"end":462006},{"id":"L170","kind":"句","parent":"C16-S01","text":"再看第四款，库平银，二万万两。","start":458138,"end":462006},{"id":"C16-S02","kind":"镜","parent":"C16","text":"赔款抵多少年收入","desc":"图表","start":462006,"end":466165},{"id":"L171","kind":"句","parent":"C16-S02","text":"光这一笔，就抵清政府两年零五个月的收入。","start":462006,"end":466165},{"id":"C16-S03","kind":"镜","parent":"C16","text":"赔款、赎辽费、驻军费","desc":"清单","start":466165,"end":474783},{"id":"L172","kind":"句","parent":"C16-S03","text":"再加上赎辽费三千万两，","start":466165,"end":468316},{"id":"L173","kind":"句","parent":"C16-S03","text":"威海卫驻军费一百五十万两。","start":468316,"end":471213},{"id":"L174","kind":"句","parent":"C16-S03","text":"三项合计，两亿三千一百五十万两。","start":471213,"end":474783},{"id":"C16-S04","kind":"镜","parent":"C16","text":"清政府的财政负担","desc":"图表","start":474783,"end":486718},{"id":"L175","kind":"句","parent":"C16-S04","text":"战前，清政府一年收入约八千三百一十一万两。","start":474783,"end":479494},{"id":"L176","kind":"句","parent":"C16-S04","text":"一文钱也不花，","start":479494,"end":480780},{"id":"L177","kind":"句","parent":"C16-S04","text":"也要攒将近两年十个月。","start":480780,"end":483052},{"id":"L178","kind":"句","parent":"C16-S04","text":"可到一八九八年五月，清政府就付清了。","start":483052,"end":486718},{"id":"C16-S05","kind":"镜","parent":"C16","text":"法国六家与俄国四家银行","desc":"借款","start":486718,"end":498461},{"id":"L179","kind":"句","parent":"C16-S05","text":"钱从哪儿来？","start":486718,"end":488196},{"id":"L180","kind":"句","parent":"C16-S05","text":"光第一笔，法国六家银行，俄国四家银行，","start":488196,"end":492018},{"id":"L181","kind":"句","parent":"C16-S05","text":"就签下了四亿法郎的借款合同。","start":492018,"end":495023},{"id":"L182","kind":"句","parent":"C16-S05","text":"拿海关收入作保，年息百分之四。","start":495023,"end":498461},{"id":"C16-S06","kind":"镜","parent":"C16","text":"三年付款与三十六年还债","desc":"对比","start":498461,"end":504917},{"id":"L183","kind":"句","parent":"C16-S06","text":"给日本的钱，三年付清。","start":498461,"end":501129},{"id":"L184","kind":"句","parent":"C16-S06","text":"欠银行的钱，约定要还三十六年。","start":501129,"end":504797},{"id":"C17","kind":"章","parent":"","text":"日本的收益","desc":"收款占财政收入的比重及其用途","start":504917,"end":540042},{"id":"C17-S01","kind":"镜","parent":"C17","text":"赔款相当于多少年收入","desc":"图表","start":504917,"end":511610},{"id":"L185","kind":"句","parent":"C17-S01","text":"日本这场豪赌，赢了多少？","start":504930,"end":507728},{"id":"L186","kind":"句","parent":"C17-S01","text":"光战争赔款，折合三亿一千多万日元。","start":507728,"end":511610},{"id":"C17-S02","kind":"镜","parent":"C17","text":"三项合计与总收入","desc":"图表","start":511610,"end":519687},{"id":"L187","kind":"句","parent":"C17-S02","text":"加上另外两笔，合计三亿五千八百三十六万日元。","start":511610,"end":516118},{"id":"L188","kind":"句","parent":"C17-S02","text":"抵得上战前日本政府三年多的总收入。","start":516118,"end":519687},{"id":"C17-S03","kind":"镜","parent":"C17","text":"按经常收入计算","desc":"图表","start":519687,"end":522897},{"id":"L189","kind":"句","parent":"C17-S03","text":"如果只算经常收入，就超过四年。","start":519687,"end":522897},{"id":"C17-S04","kind":"镜","parent":"C17","text":"直接军费与收款","desc":"对比","start":522897,"end":529387},{"id":"L190","kind":"句","parent":"C17-S04","text":"日本打这场仗，花了约两亿日元。","start":522897,"end":526142},{"id":"L191","kind":"句","parent":"C17-S04","text":"这三笔钱，远远超过了直接军费。","start":526142,"end":529387},{"id":"C17-S05","kind":"镜","parent":"C17","text":"战后扩军","desc":"用途","start":529387,"end":535793},{"id":"L192","kind":"句","parent":"C17-S05","text":"钱又去了哪儿？","start":529387,"end":531082},{"id":"L193","kind":"句","parent":"C17-S05","text":"日本战后两期扩军，","start":531082,"end":533101},{"id":"L194","kind":"句","parent":"C17-S05","text":"约两亿日元，就来自赔款。","start":533101,"end":535793},{"id":"C17-S06","kind":"镜","parent":"C17","text":"金本位制","desc":"用途","start":535793,"end":540042},{"id":"L195","kind":"句","parent":"C17-S06","text":"日本还用赔款作储备，","start":535793,"end":537692},{"id":"L196","kind":"句","parent":"C17-S06","text":"建立了金本位制。","start":537692,"end":539922},{"id":"C18","kind":"章","parent":"","text":"日俄战争","desc":"十年后，镇远再上战场","start":540042,"end":553083},{"id":"C18-S01","kind":"镜","parent":"C18","text":"镇远升起日本军旗","desc":"舰照","start":540042,"end":549945},{"id":"L197","kind":"句","parent":"C18-S01","text":"甲午海战十年后，黄海上再响炮声。","start":540055,"end":543719},{"id":"L198","kind":"句","parent":"C18-S01","text":"镇远还在，升起的却是日本军旗。","start":543719,"end":547156},{"id":"L199","kind":"句","parent":"C18-S01","text":"这一次，它替日本打俄国。","start":547156,"end":549945},{"id":"C18-S02","kind":"镜","parent":"C18","text":"日本赢得日俄战争","desc":"结果","start":549945,"end":553083},{"id":"L200","kind":"句","parent":"C18-S02","text":"日俄战争，日本又赢了。","start":549945,"end":552963},{"id":"C19","kind":"章","parent":"","text":"太平洋战争","desc":"战争末期与雅尔塔密约","start":553083,"end":602667},{"id":"C19-S01","kind":"镜","parent":"C19","text":"珍珠港","desc":"时间线","start":553083,"end":556328},{"id":"L201","kind":"句","parent":"C19-S01","text":"一九四一年，日本偷袭珍珠港。","start":553096,"end":556328},{"id":"C19-S02","kind":"镜","parent":"C19","text":"广岛、苏联参战与长崎","desc":"时间线","start":556328,"end":571640},{"id":"L202","kind":"句","parent":"C19-S02","text":"四年后，八月六日，美军向广岛投下原子弹。","start":556328,"end":560967},{"id":"L203","kind":"句","parent":"C19-S02","text":"八月八日，苏联对日宣战。","start":560967,"end":563647},{"id":"L204","kind":"句","parent":"C19-S02","text":"九日凌晨，苏军进攻中国东北的日军。","start":563647,"end":567494},{"id":"L205","kind":"句","parent":"C19-S02","text":"几小时后，美军向长崎投下第二颗原子弹。","start":567494,"end":571640},{"id":"C19-S03","kind":"镜","parent":"C19","text":"苏联参战的时间","desc":"背景","start":571640,"end":584477},{"id":"L206","kind":"句","parent":"C19-S03","text":"苏联为何选在这几天？","start":571640,"end":574092},{"id":"L207","kind":"句","parent":"C19-S03","text":"早在二月，斯大林就向美英承诺，","start":574092,"end":576977},{"id":"L208","kind":"句","parent":"C19-S03","text":"德国投降后两到三个月，苏联参战。","start":576977,"end":580258},{"id":"L209","kind":"句","parent":"C19-S03","text":"德国五月投降。到了八月，正好三个月。","start":580258,"end":584477},{"id":"C19-S04","kind":"镜","parent":"C19","text":"雅尔塔密约与利益","desc":"背景","start":584477,"end":589969},{"id":"L210","kind":"句","parent":"C19-S04","text":"斯大林还要赶在日本投降前，","start":584477,"end":586977},{"id":"L211","kind":"句","parent":"C19-S04","text":"争取雅尔塔密约里谈好的利益。","start":586977,"end":589969},{"id":"C19-S05","kind":"镜","parent":"C19","text":"旅顺军港与中国缺席","desc":"地图","start":589969,"end":599284},{"id":"L212","kind":"句","parent":"C19-S05","text":"其中一项，就在辽东。","start":589969,"end":592433},{"id":"L213","kind":"句","parent":"C19-S05","text":"把旅顺租给苏联当军港。","start":592433,"end":594945},{"id":"L214","kind":"句","parent":"C19-S05","text":"中国的军港，","start":594945,"end":596063},{"id":"L215","kind":"句","parent":"C19-S05","text":"中国却没能坐上雅尔塔的谈判桌。","start":596063,"end":599284},{"id":"C19-S06","kind":"镜","parent":"C19","text":"日本宣布投降","desc":"时间线","start":599284,"end":602667},{"id":"L216","kind":"句","parent":"C19-S06","text":"八月十五日，日本宣布投降。","start":599284,"end":602547},{"id":"C20","kind":"章","parent":"","text":"战败的代价","desc":"从赔款与割地收束到镇远遗物","start":602667,"end":627708},{"id":"C20-S01","kind":"镜","parent":"C20","text":"三年赔款与三十六年借款","desc":"回顾","start":602667,"end":611151},{"id":"L217","kind":"句","parent":"C20-S01","text":"失败的代价，有多大？","start":602680,"end":605262},{"id":"L218","kind":"句","parent":"C20-S01","text":"赔款，三年之内付清。","start":605262,"end":607966},{"id":"L219","kind":"句","parent":"C20-S01","text":"第一笔借款，约定还三十六年。","start":607966,"end":611151},{"id":"C20-S02","kind":"镜","parent":"C20","text":"台湾、澎湖五十年","desc":"地图","start":611151,"end":615406},{"id":"L220","kind":"句","parent":"C20-S02","text":"台湾和澎湖，","start":611151,"end":612449},{"id":"L221","kind":"句","parent":"C20-S02","text":"经历了五十年的日本殖民统治。","start":612449,"end":615406},{"id":"C20-S03","kind":"镜","parent":"C20","text":"镇远拆解","desc":"舰史","start":615406,"end":619661},{"id":"L222","kind":"句","parent":"C20-S03","text":"镇远呢？","start":615406,"end":616692},{"id":"L223","kind":"句","parent":"C20-S03","text":"一九一二年，舰体被卖掉拆解。","start":616692,"end":619661},{"id":"C20-S04","kind":"镜","parent":"C20","text":"铁锚与锚链回到中国","desc":"实物","start":619661,"end":627708},{"id":"L224","kind":"句","parent":"C20-S04","text":"被俘五十二年后，","start":619661,"end":621151},{"id":"L225","kind":"句","parent":"C20-S04","text":"回到中国的，是它的铁锚和锚链。","start":621151,"end":624638}],rev='dadonggou-950d9e379511fec5',key='review:'+rev,byId=new Map(data.map(x=>[x.id,x])),chapters=data.filter(x=>x.kind==='章'),lines=data.filter(x=>x.kind==='句')
+const movie=$('#movie'),pane=$('#script'),editor=$('#editor'),globalNote=$('#global'),query=$('#query')
+const pad=n=>String(n).padStart(2,'0'),tc=n=>pad(Math.floor(n/60000))+':'+pad(Math.floor(n/1000)%60)
+const precise=n=>tc(n)+'.'+String(n%1000).padStart(3,'0')
+const label=x=>({章:'章节',镜:'分镜',句:'台词'})[x.kind]
+const parent=x=>byId.get(x.parent),chapter=x=>x.parent?chapter(parent(x)):x
+const mark=(x,s=state)=>s.changes[x.id]||{},content=x=>mark(x).text||x.text,desc=x=>mark(x).desc||x.desc
+function removed(x){return mark(x).del?x:x.parent?removed(parent(x)):null}
+const initial=()=>({changes:{},general:''})
+let state=initial(),only=false,focusId='',editItem,prior,historyBack=[],historyForward=[],generalPrior=null,lastTime=0,currentLine='',msgTimer,badSave=false
+function alertText(t){const z=$('#toast');z.textContent=t;z.hidden=false;clearTimeout(msgTimer);msgTimer=setTimeout(()=>z.hidden=true,3200)}
+function validate(s){
+ if(!s||typeof s.general!=='string'||!s.changes||typeof s.changes!=='object'||Array.isArray(s.changes))throw Error()
+ const clean=initial();clean.general=s.general
+ for(const [id,o] of Object.entries(s.changes)){
+  const x=byId.get(id)
+  if(!x||!o||typeof o!=='object'||Array.isArray(o))throw Error()
+  const v={}
+  for(const [k,val] of Object.entries(o)){
+   if(k==='del'&&val===true)v.del=true
+   else if(['text','note','desc'].includes(k)&&typeof val==='string'&&val.trim()&&(k!=='desc'||x.kind!=='句'))v[k]=val
+   else throw Error()
+  }
+  if(Object.keys(v).length)clean.changes[id]=v
+ }
+ return clean
+}
+const snap=()=>JSON.stringify(state)
+function status(ok){
+ const e=$('#status');badSave=!ok;e.classList.toggle('fail',!ok)
+ e.innerHTML=ok?icon('ok')+'已保存到本机':'请导出备份'
+ e.title=ok?'仅保存在当前浏览器，可导出审阅文件备份':'浏览器存储不可用，请关闭前先导出审阅文件'
+}
+try{const old=localStorage.getItem(key);if(old)state=validate(JSON.parse(old));else localStorage.setItem(key,snap());status(true)}catch{status(false)}
+function controls(){
+ $('#diff span').textContent=Object.keys(state.changes).length+(state.general.trim()?1:0)
+ $('#undo').disabled=!historyBack.length;$('#redo').disabled=!historyForward.length
+}
+function save(){
+ try{localStorage.setItem(key,snap());status(true)}catch{status(false)}
+ controls()
+}
+function push(s){
+ if(s===snap())return
+ historyBack.push(s);if(historyBack.length>100)historyBack.shift()
+ historyForward=[];save()
+}
+function travel(back){
+ const stack=back?historyBack:historyForward
+ if(!stack.length)return
+ ;(back?historyForward:historyBack).push(snap());state=JSON.parse(stack.pop());globalNote.value=state.general;save();draw();alertText(back?'已撤销':'已重做')
+}
+function make(tag,cls,text,host){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text||'';host.append(e);return e
+}
+const nodes=new Map(),navs=new Map()
+for(const c of chapters){
+ const el=make('button','','',$('#chapters'))
+ make('b','',c.id.slice(1),el);make('span','',c.text,el);make('time','',tc(c.start),el)
+ el.onclick=()=>{drawer();query.value='';only=false;draw();seek(c,false);setChapter(c);pane.scrollTop=nodes.get(c.id).el.offsetTop-pane.offsetTop-9}
+ navs.set(c.id,el)
+}
+for(const x of data){
+ const el=make('div',{章:'row chap',镜:'row shot',句:'row line'}[x.kind],'',pane)
+ el.id=x.id
+ const slot=make('div','slot','',el)
+ const jump=make('button','jump',x.kind==='章'?x.id.slice(1):x.kind==='镜'?'镜 '+x.id.slice(-2):tc(x.start),slot)
+ jump.title='从 '+precise(x.start)+' 播放原片';jump.setAttribute('aria-label',jump.title);jump.onclick=()=>seek(x,true)
+ const copy=make('button','copy','',slot)
+ copy.onclick=()=>edit(x,false)
+ const bar=make('div','actions','',slot)
+ function action(k,title,fn){
+  const b=make('button',k,'',bar);b.innerHTML=icon(k);b.title=title+label(x);b.setAttribute('aria-label',b.title);b.onclick=fn;return b
+ }
+ const pen=action('edit','修改',()=>edit(x,false)),comment=action('comment','给出建议 · ',()=>edit(x,true))
+ const del=action('del','标记删除',()=>changeDelete(x))
+ const info=make('div','details','',el)
+ nodes.set(x.id,{el,copy,pen,comment,del,info})
+}
+function changeDelete(x){
+ const prev=snap(),m={...mark(x)}
+ if(m.del)delete m.del;else m.del=true
+ assign(x,m);push(prev);draw()
+ if(m.del&&x.kind!=='句')alertText('已标删整个'+label(x)+'，原内容和建议均保留')
+}
+function assign(x,m){if(Object.keys(m).length)state.changes[x.id]=m;else delete state.changes[x.id]}
+function refresh(x){
+ const {el,copy,pen,comment,del,info}=nodes.get(x.id),m=mark(x),cut=removed(x),inherited=x.parent&&removed(parent(x))
+ el.classList.toggle('cut',!!cut);el.classList.toggle('inherited',!!inherited);el.classList.toggle('modified',!!(m.text||m.desc))
+ copy.textContent=''
+ if(x.kind==='镜')make('span','tag',desc(x),copy)
+ copy.append(document.createTextNode(content(x)))
+ copy.title='修改'+label(x)+' · '+precise(x.start)+' – '+precise(x.end)+(x.kind==='章'?' · '+desc(x):'')
+ pen.classList.toggle('set',!!(m.text||m.desc));comment.classList.toggle('set',!!m.note)
+ del.className=m.del?'restore':'del';del.innerHTML=icon(m.del?'restore':'del')
+ del.title=(m.del?'恢复':'标记删除')+label(x);del.setAttribute('aria-label',del.title)
+ info.replaceChildren()
+ if(m.del)make('div','extra danger','已标记删除'+(x.kind==='句'?'':' · 包含下级内容'),info)
+ if(m.text||m.desc)make('div','extra','原文　'+x.text+(m.desc?' · '+x.desc:''),info)
+ if(x.kind==='章'&&m.desc)make('div','extra','主题　'+m.desc,info)
+ if(m.note)make('div','extra note','建议　'+m.note,info)
+}
+function draw(){
+ const q=query.value.trim().toLowerCase(),show=new Set()
+ for(const x of data){
+  if(only&&!state.changes[x.id])continue
+  if(q&&![x.text,content(x),x.desc,desc(x),mark(x).note].some(v=>v&&v.toLowerCase().includes(q)))continue
+  for(let cur=x;cur;cur=parent(cur))show.add(cur.id)
+ }
+ for(const x of data){
+  const n=nodes.get(x.id);n.el.hidden=!show.has(x.id)
+  if(!n.el.hidden)refresh(x)
+ }
+ for(const c of chapters){
+  const nav=navs.get(c.id)
+  nav.querySelector('span').textContent=content(c);nav.title=content(c)
+  nav.classList.toggle('mark',data.some(x=>state.changes[x.id]&&chapter(x)===c))
+  nav.classList.toggle('cut',!!mark(c).del)
+ }
+ $('#all').classList.toggle('on',!only);$('#diff').classList.toggle('on',only)
+ const empty=$('#empty'),whole=state.general.trim()&&(only||q)&&state.general.toLowerCase().includes(q)
+ empty.hidden=show.size>0&&!whole;empty.replaceChildren()
+ if(whole){const b=make('button','','全片建议　'+state.general,empty);b.style.cssText='white-space:pre-wrap;text-align:left;overflow-wrap:anywhere';b.onclick=()=>{if(innerWidth<=760)drawer('aside');globalNote.focus()}}
+ else if(!show.size)empty.textContent=q?'没有找到匹配内容':'还没有改动。点击台词即可修改。'
+ controls()
+}
+function setChapter(c){
+ if(focusId===c.id)return
+ focusId=c.id
+ for(const [id,nav] of navs)nav.classList.toggle('current',id===c.id)
+ const e=navs.get(c.id),parentEl=$('#chapters')
+ if(e.offsetTop<parentEl.scrollTop+parentEl.offsetTop||e.offsetTop+e.offsetHeight>parentEl.scrollTop+parentEl.offsetTop+parentEl.clientHeight)e.scrollIntoView({block:'nearest'})
+}
+function highlight(id,scroll){
+ if(currentLine&&currentLine!==id)nodes.get(currentLine).el.classList.remove('active')
+ currentLine=id
+ const e=nodes.get(id).el;e.classList.add('active')
+ if(scroll&&!e.hidden){
+  const a=e.getBoundingClientRect(),p=pane.getBoundingClientRect()
+  if(a.top<p.top+8||a.bottom>p.bottom-15)pane.scrollTop+=a.top-p.top-pane.clientHeight*.34
+ }
+}
+function sync(force=false){
+ const t=movie.currentTime*1000
+ let line=lines.findLast(x=>x.start<=t+1)||lines[0]
+ if(line.id!==currentLine||force){
+  const follow=$('#follow').checked&&!editor.open
+  highlight(line.id,follow)
+  if(follow)setChapter(chapter(line))
+ }
+}
+function seek(x,play){
+ lastTime=x.start/1000
+ if(movie.readyState>=1)movie.currentTime=lastTime
+ const line=lines.find(l=>l.start>=x.start&&l.start<x.end)
+ if(line)highlight(line.id,false)
+ setChapter(chapter(x))
+ if(play){
+  if(innerWidth<=760)drawer('aside')
+  if(!movie.error)movie.play().catch(()=>alertText('请在右侧播放器点击播放'))
+  else alertText('请选择本地原片后播放')
+ }
+}
+movie.addEventListener('timeupdate',()=>sync())
+movie.addEventListener('loadedmetadata',()=>{if(lastTime)movie.currentTime=lastTime;$('#fallback').hidden=true})
+movie.addEventListener('error',()=>{$('#fallback').hidden=false;movie.removeAttribute('poster')})
+movie.src='dadonggou-720p.mp4'
+$('#follow').onchange=()=>{if($('#follow').checked)sync(true)}
+$('#pick').onclick=()=>$('#media').click()
+let mediaURL
+$('#media').onchange=e=>{const f=e.target.files[0];if(!f)return;if(mediaURL)URL.revokeObjectURL(mediaURL);movie.src=mediaURL=URL.createObjectURL(f);e.target.value=''}
+pane.addEventListener('scroll',()=>{
+ const top=pane.getBoundingClientRect().top
+ const first=data.find(x=>{const el=nodes.get(x.id).el;return !el.hidden&&el.getBoundingClientRect().bottom>top+22})
+ if(first)setChapter(chapter(first))
+},{passive:true})
+function edit(x,noteOnly){
+ movie.pause();editItem=x;prior=snap()
+ $('#what').textContent=label(x)+(noteOnly?'建议':'修改')+'　'+tc(x.start)+' – '+tc(x.end)
+ const inherited=x.parent&&removed(parent(x))
+ $('#context').textContent=(inherited?'上级已标删，恢复上级后才会纳入净稿。\n':'')+(noteOnly?'当前　'+content(x):'原文　'+x.text)+(x.desc?'　·　'+(noteOnly?desc(x):x.desc):'')
+ $('#fields').hidden=noteOnly;$('#original').hidden=noteOnly
+ $('#prompt').textContent=x.kind==='句'?'改为':x.kind==='镜'?'分镜标题与画面说明':'章节标题'
+ $('#replacement').value=content(x);$('#replacement').rows=x.kind==='章'?1:3
+ $('#descField').hidden=x.kind==='句';$('#desc').value=desc(x)||''
+ $('#descLabel').textContent=x.kind==='章'?'主题说明':'镜头类型'
+ $('#note').value=mark(x).note||''
+ document.querySelectorAll('#editor textarea').forEach(n=>n.setCustomValidity(''));editor.showModal();$(noteOnly?'#note':'#replacement').focus()
+}
+function draft(){
+ const x=editItem;if(!x)return
+ const m=mark(x).del?{del:true}:{}
+ for(const [k,id] of [['text','replacement'],['desc','desc'],['note','note']]){
+  const v=$('#'+id).value.trim()
+  if(v&&v!==x[k])m[k]=v
+ }
+ assign(x,m);save()
+}
+function finish(cancel=false){
+ if(!cancel&&!$('#fields').hidden&&(!$('#replacement').value.trim()||(editItem.desc&&!$('#desc').value.trim()))){
+  const e=!$('#replacement').value.trim()?$('#replacement'):$('#desc')
+  e.setCustomValidity('请填写内容。如需删除，请取消后点击删除图标。');e.reportValidity();return
+ }
+ if(cancel){state=JSON.parse(prior);save()}else{draft();push(prior)}
+ const x=editItem;editItem=null;editor.close();draw()
+ if(!cancel&&only===false&&!nodes.get(x.id).el.hidden)nodes.get(x.id).el.scrollIntoView({block:'nearest'})
+}
+$$('#editor textarea').forEach(e=>{e.oninput=()=>{e.setCustomValidity('');draft()}})
+$('#original').onclick=()=>{$('#replacement').value=editItem.text;$('#desc').value=editItem.desc||'';draft()}
+$('#cancel').onclick=()=>finish(true);$('#done').onclick=$('#close').onclick=()=>finish()
+editor.oncancel=e=>{e.preventDefault();finish(true)}
+globalNote.value=state.general
+globalNote.onfocus=()=>generalPrior=snap()
+globalNote.oninput=()=>{state.general=globalNote.value;save()}
+globalNote.onblur=()=>{if(generalPrior!==null){push(generalPrior);generalPrior=null;if(only||query.value)draw()}}
+$('#undo').onclick=()=>travel(true);$('#redo').onclick=()=>travel(false)
+function filter(mode){only=mode;draw();pane.scrollTop=0}
+query.oninput=()=>filter(only)
+$('#all').onclick=()=>{query.value='';filter(false)}
+$('#diff').onclick=()=>filter(true)
+function drawer(which){
+ for(const k of ['nav','aside'])$(k).classList.toggle('show',which===k)
+ document.body.classList.toggle('drawer',!!which)
+}
+$('#openNav').onclick=()=>drawer('nav')
+$('#openFilm').onclick=()=>drawer('aside')
+$$('.railClose,#shade').forEach(e=>e.onclick=()=>drawer())
+window.addEventListener('resize',()=>{if(innerWidth>1040||innerWidth>760&&$('aside').classList.contains('show'))drawer()})
+function record(x){
+ const m=mark(x)
+ return {id:x.id,type:label(x),chapter:chapter(x).text,parent:x.parent,start:precise(x.start),end:precise(x.end),original:x.text,originalDescription:x.desc,excludedBy:removed(x)?.id||'',...m}
+}
+function exportFile(type){
+ const changed=data.filter(x=>state.changes[x.id])
+ if((type==='json'||type==='report')&&!changed.length&&!state.general.trim()){
+   alertText('当前没有改动。请在写批注的浏览器和页面中导出。')
+   return
+ }
+ let result='',ext='txt',name=''
+ if(type==='json'){
+  ext='json';name='审阅意见'
+  result=JSON.stringify({project:'大东沟的噩梦 · 审改版',revision:rev,exported:new Date().toISOString(),general:state.general,edits:changed.map(record)},null,2)
+ }else if(type==='report'){
+  name='修改清单'
+  const parts=['大东沟的噩梦 · 修改清单','原片时间码　共 '+changed.length+' 处改动']
+  if(state.general.trim())parts.push('全片建议\n'+state.general)
+  for(const x of changed){
+   const m=mark(x),d=x.parent&&removed(parent(x))
+   parts.push([precise(x.start)+' – '+precise(x.end)+'　'+chapter(x).text+'　'+label(x)+' '+x.id,
+   m.del?'【标记删除】'+(x.kind!=='句'?'含全部下级内容':''):'',d?'【随 '+d.id+' 一同删除】':'',
+   '原文　'+x.text+(x.desc?'　·　'+x.desc:''),m.text?'改为　'+m.text:'',m.desc?'说明　'+m.desc:'',m.note?'建议　'+m.note:''].filter(Boolean).join('\n'))
+  }
+  result=parts.join('\n\n')
+ }else{
+  name=type==='shots'?'改后分镜稿':'改后台词'
+  const sections=[]
+  for(const c of chapters){
+   if(removed(c))continue
+   const blocks=[]
+   for(const shot of data.filter(s=>s.parent===c.id&&!removed(s))){
+    const txt=lines.filter(x=>x.parent===shot.id&&!removed(x)).map(content).join('')
+    if(type==='shots')blocks.push('〔'+precise(shot.start)+'〕 '+content(shot)+'　·　'+desc(shot)+'\n'+txt)
+    else if(txt)blocks.push(txt)
+   }
+   if(type==='shots'||blocks.length)sections.push((type==='shots'?c.id.slice(1)+'　'+content(c)+'\n'+desc(c)+'\n\n':'')+blocks.join(type==='shots'?'\n\n':''))
+  }
+  result=sections.join('\n\n')
+ }
+ const blob=new Blob([ext==='txt'?'\ufeff':'',result],{type:ext==='txt'?'text/plain;charset=utf-8':'application/json'})
+ const a=document.createElement('a');a.download='大东沟的噩梦-'+name+'.'+ext;a.href=URL.createObjectURL(blob)
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function menu(on){$('#options').hidden=!on;$('#export').setAttribute('aria-expanded',String(on))}
+$('#export').onclick=()=>menu($('#options').hidden)
+$$('[data-out]').forEach(el=>el.onclick=()=>{menu(false);exportFile(el.dataset.out)})
+document.addEventListener('click',e=>{if(!e.target.closest('.pop'))menu(false)})
+$('#import').onclick=()=>$('#load').click()
+$('#load').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value=''
+ try{
+  const doc=JSON.parse(await f.text())
+  if(doc.revision!==rev||!Array.isArray(doc.edits)||doc.edits.length>data.length)throw Error()
+  const obj={general:doc.general,changes:{}}
+  for(const r of doc.edits){
+   const x=byId.get(r.id)
+   if(!x||obj.changes[r.id]||r.original!==x.text)throw Error()
+   const m={}
+   for(const k of ['text','desc','note','del'])if(Object.hasOwn(r,k))m[k]=r[k]
+   obj.changes[r.id]=m
+  }
+  const next=validate(obj)
+  if((Object.keys(state.changes).length||state.general.trim())&&!confirm('用导入的审阅文件替换当前记录？可撤销。'))return
+  const old=snap();state=next;push(old);globalNote.value=state.general;query.value='';filter(true);alertText('已导入审阅意见')
+ }catch{alertText('无法导入，请选择本版导出的审阅 JSON。当前记录已保留。')}
+}
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return
+ const ctrl=e.ctrlKey||e.metaKey,k=e.key.toLowerCase()
+ if(editor.open){if(ctrl&&k==='enter'){e.preventDefault();finish()}return}
+ if(k==='escape'){menu(false);drawer()}
+ if(ctrl&&k==='s'){e.preventDefault();exportFile('json');return}
+ if(e.target.matches('textarea,input'))return
+ if(ctrl&&(k==='z'||k==='y')){e.preventDefault();travel(k==='z'&&!e.shiftKey)}
+ if(ctrl&&k==='f'){e.preventDefault();query.focus();query.select()}
+})
+window.addEventListener('beforeunload',e=>{if(badSave&&snap()!==JSON.stringify(initial())){e.preventDefault();e.returnValue=''}})
+draw();setChapter(chapters[0]);highlight(lines[0].id,false)
+</script></body></html>

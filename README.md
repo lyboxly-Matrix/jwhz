@@ -2,49 +2,49 @@
 
 1894 年 9 月 17 日，大东沟外。定远和镇远都没有沉，北洋舰队为什么输了？
 
-[在线复盘](https://history.mswuxi.com/jwhz/)　·　[下载新版互动战图](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.0.0/jwhz.html)　·　[纪录片与字幕](https://github.com/lyboxly-Matrix/jwhz/releases/tag/v1.0.0)
+[在线复盘](https://history.mswuxi.com/jwhz/)　·　[下载互动战图](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/jwhz.html)　·　[纪录片与互动剧本](https://github.com/lyboxly-Matrix/jwhz/releases/tag/v1.1.0)
 
 ## 甲午海战之大东沟的噩梦
 
-史料版竖屏纪录片，时长 5 分 03 秒。点击下图查看发行版。
+**审改版 · 10 分 28 秒**　从十舰起锚迎敌，到《马关条约》汉文签署本，沿着北洋舰队的处境回看这场海战和战败的代价。
 
-[![片中丁汝昌、邓世昌、李鸿章和坪井航三的历史照片与职务](media/portraits.jpg)](https://github.com/lyboxly-Matrix/jwhz/releases/tag/v1.0.0)
-
-| 下载 | 规格 | 大小 |
+| 下载 | 内容 | 大小 |
 | --- | --- | ---: |
-| [高清版 MP4](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.0.0/dadonggou-1080p.mp4) | 1080 × 1920 · 24 fps | 127.8 MB |
-| [手机分享版 MP4](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.0.0/dadonggou-720p.mp4) | 720 × 1280 · 24 fps | 58.0 MB |
-| [中文字幕 SRT](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.0.0/dadonggou.zh-CN.srt) | UTF-8 · 两个版本通用 | 7.7 KB |
+| [高清版 MP4](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/dadonggou-1080p.mp4) | 1080 × 1920 · 24 fps | 283 MB |
+| [手机分享版 MP4](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/dadonggou-720p.mp4) | 720 × 1280 · 24 fps | 127.2 MB |
+| [离线互动包 ZIP](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/dadonggou-review.zip) | 互动剧本、手机版视频、字幕、封面、战图、史料 | 136.1 MB |
+| [邓世昌为何要撞沉吉野？](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/zhiyuan-yoshino.mp4) | 独立片段 · 50 秒 | 9.6 MB |
+| [中文字幕 SRT](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/dadonggou.zh-CN.srt) | UTF-8 · 两版完整视频通用 | 16.6 KB |
 
-[竖屏封面](media/cover.jpg)　·　[文件校验值](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.0.0/SHA256SUMS.txt)
+[章节与史料](media/chapters.md)　·　[竖屏封面](media/cover.jpg)　·　[文件校验值](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/SHA256SUMS.txt)　·　[上一版 v1.0.0](https://github.com/lyboxly-Matrix/jwhz/releases/tag/v1.0.0)
+
+## 边看边审
+
+下载并完整解压[离线互动包](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/dadonggou-review.zip)，用浏览器打开 `review.html`。点击时间码可跳到原片相应位置。全片分为 20 章、97 个分镜、225 句台词，三个层级都支持改写、标记删除和添加建议。原片和原字幕保留不变。
+
+批注保存在当前浏览器中。点「导出审阅」可保存审阅文件、修改清单或改后剧本。更换浏览器或设备时，用 JSON 文件导入即可继续。单独下载[审阅页](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.1.0/review.html)时，将手机版视频和封面放在同一目录，保留原文件名。
 
 | 时间 | 从这里看 |
 | --- | --- |
-| 00:04 | 两艘铁甲舰有多强？ |
-| 00:23 | 这场仗是约好的吗？能退回军港吗？ |
-| 00:42 | 第一炮响时，为什么两翼还没跟上？ |
-| 01:19 | 两边都有船遇险，谁能回去救？ |
-| 01:42 | 邓世昌要撞的，真是吉野吗？ |
-| 02:25 | 北洋为何战败？ |
-| 03:01 | 俄国为什么迫使日本交还辽东？ |
-| 03:26 | 赔款付了多少？外债要还多久？ |
-| 04:38 | 失败的代价有多大？ |
+| 00:04 | 定远、镇远在当时有多强？ |
+| 00:32 | 锚地遇敌，为什么不退回军港？ |
+| 01:41 | 舰炮能转，为什么还要横着排？ |
+| 02:59 | 双方都有船遇险，谁能赶回去救援？ |
+| 03:22 | 邓世昌为何要撞沉吉野？史料怎么说？ |
+| 04:32 | 多给镇远一船炮弹，能翻盘吗？ |
+| 05:31 | 四艘北洋军舰怎样损失？ |
+| 06:01 | 退守威海卫，岸炮能护住舰队吗？ |
+| 07:03 | 《马关条约》原件写了什么？ |
+| 07:38 | 赔款三年付清，外债要还多久？ |
+| 08:24 | 赔款给日本带来了什么？ |
+| 10:02 | 战败的代价有多大？ |
 
 ## 互动战图
 
-下载 [jwhz.html](https://github.com/lyboxly-Matrix/jwhz/releases/download/v1.0.0/jwhz.html) 后用浏览器打开，或在本仓库中直接打开 `index.html`。战图、说明和人物照片均内嵌在单个网页里。浏览外部史料需要联网。
-
-从「是约架吗？」开始，沿时间线看双方阵形、旗舰指挥和快舰回援。可以暂停、变速，也可以点选战舰查看舰历。菜单中的「本节史料」列出对应记载与研究。
-
-主分支包括撤回军港的推演、舰名标注优化与镇远舰战后经历。[线上版存档](https://github.com/lyboxly-Matrix/jwhz/tree/5d187d6ff23dc0df294472338a4ef0fd3fe6ea66)保留了此次发布时的站点内容。
+直接打开仓库里的 `index.html`，或在离线包里打开 `jwhz.html`。从「是约架吗？」开始，沿时间线查看双方阵形、旗舰指挥和快舰回援。可暂停、变速、点选军舰查看舰历。查阅外部资料需要联网。
 
 ## 史料与制作
 
-战图表现战术关系。航迹、舰距和时刻经过简化，撤退路线用于推演。关于致远最后的冲击目标，片中保留不同记述之间的分歧。
-
-- 历史人物照片来自维基共享资源的[丁汝昌](https://commons.wikimedia.org/wiki/File:Ting-Ju-chang-Ding-Ruchang-Admiral-large.jpg)、[邓世昌](https://commons.wikimedia.org/wiki/File:邓世昌便装照_Deng_Shichang.jpg)、[李鸿章](https://commons.wikimedia.org/wiki/File:Li_Hung-Chang,_c._1896.jpg)与[坪井航三](https://commons.wikimedia.org/wiki/File:Tsuboi_Kozo.jpg)档案。
-- 舰船与遗物见[镇远旧影之一](https://commons.wikimedia.org/wiki/File:Chen-yuan.jpg)、[镇远旧影之二](https://commons.wikimedia.org/wiki/File:Zhenyuan.jpg)、[定远出水铁甲](https://www.sdxc.gov.cn/jzyl/ztxcsy/202512/t20251222_17209955.htm)及[镇远铁锚和锚链归国记录](https://www.liugongdao.com.cn/index.php?a=show&c=index&catid=38&id=6085&m=content)。
-- 赔款与借款分开计算。参见[条约金额及相关费用](https://www.thepaper.cn/newsDetail_forward_1257708)、[日本亚洲历史资料中心关于付款时间的记载](https://www.jacar.go.jp/exhibition/glossary/term4/0010-0060-0020.html)、[《四厘借款合同》](https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11736503.html)。
-- 普通话旁白由 AI 合成。配乐取自贝多芬《升 C 小调第十四钢琴奏鸣曲》Op. 27 No. 2 第一乐章开头四小节，依据 Cappi 1802 年初版改编并用电脑演奏。
-
-第三方照片和档案各有来源，使用条件请查阅原始资料页。
+- 战图简化了舰距、航迹与时刻。撤退路线和撞击的战术收益属于推演。对致远最后的冲击目标和翻沉原因，片中保留不同记述。
+- [章节与史料](media/chapters.md)列有中日战史资料、人物与舰船照片来源、《马关条约》汉文签署本、借款合同及两国财政统计口径。
+- 普通话解说由云健合成。配乐据贝多芬《升 C 小调第十四钢琴奏鸣曲》第一乐章开头四小节改编，由电脑演奏。第三方图像及档案的使用条件请查阅各自来源。
